@@ -121,6 +121,20 @@
         "https://www.linkedin.com/company/innerdigitalco",
         "https://www.facebook.com/innerdigitalco"
       ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:30",
+          "closes": "12:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "13:30",
+          "closes": "17:00"
+        }
+      ],
       "hasMap": "https://www.google.com/maps?cid=7132167298439313885"
     },
     {
@@ -477,6 +491,22 @@
     .apr-painel { padding:28px 18px; }
     .hero h1 { font-size:2rem; }
   }
+
+  /* ===== Horário de atendimento ===== */
+  .contato .horario { display:flex; align-items:center; justify-content:center; gap:8px; margin:28px 0 0; font-size:.95rem; color:#bdbdbd; }
+  .contato .horario svg { width:18px; height:18px; flex-shrink:0; }
+  .status-atend { display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; padding:6px 14px; border-radius:999px; margin-top:12px; }
+  .status-atend::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; flex-shrink:0; }
+  .status-atend[hidden] { display:none; }
+  .status-atend.aberto { color:#4ade80; background:rgba(74,222,128,.12); }
+  .status-atend.aberto::before { animation:pulsa-status 2s ease-in-out infinite; }
+  .status-atend.fechado { color:#bdbdbd; background:rgba(255,255,255,.08); }
+  .onde .status-atend.aberto { color:#15803d; background:#e9f7ee; }
+  .onde .status-atend.fechado { color:var(--suave); background:var(--cinza); }
+  .contato .status-wrap { margin:0; }
+  .onde-horario { margin-bottom:4px !important; }
+  @keyframes pulsa-status { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+  @media (max-width:640px) { .contato .horario { display:block; text-align:center; } .contato .horario svg { display:inline-block; vertical-align:-4px; margin-right:6px; } .status-atend { text-align:left; } }
 </style>
 </head>
 <body>
@@ -738,6 +768,8 @@
           Enviar e-mail
         </a>
       </div>
+      <p class="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Atendimento de segunda a sexta, das 8h30 às 12h e das 13h30 às 17h.</p>
+      <div class="status-wrap"><span class="status-atend" hidden></span></div>
       <div class="redes">
         <a href="https://www.instagram.com/innerdigitalco/" target="_blank" rel="noopener" aria-label="Instagram da Inner Digital" id="cta-instagram-contato" data-cta="instagram" data-posicao="contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.linkedin.com/company/innerdigitalco" target="_blank" rel="noopener" aria-label="LinkedIn da Inner Digital" id="cta-linkedin-contato" data-cta="linkedin" data-posicao="contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
@@ -753,6 +785,8 @@
         <h2 class="reveal">Onde estamos</h2>
         <p><strong>Jaboticabal, interior de São Paulo.</strong> Daqui atendemos empresas de todo o Brasil e do exterior, de forma remota, com encontros presenciais quando o projeto pede.</p>
         <p class="onde-cidade">Jaboticabal/SP, Brasil</p>
+        <p class="onde-horario">Segunda a sexta, 8h30 às 12h e 13h30 às 17h</p>
+        <p><span class="status-atend" hidden></span></p>
         <a class="btn btn-email" href="https://www.google.com/maps?cid=7132167298439313885" target="_blank" rel="noopener" id="cta-maps-onde" data-cta="maps" data-posicao="onde-estamos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           Ver no Google Maps
@@ -886,6 +920,36 @@
   topo.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', fechar); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
   window.addEventListener('resize', function () { if (window.innerWidth > 1080) fechar(); });
+})();
+</script>
+
+<script>
+/* Status de atendimento pelo horário de Brasília */
+(function () {
+  var els = document.querySelectorAll('.status-atend');
+  if (!els.length || !window.Intl) return;
+  function agora() {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { dia: p.weekday, min: (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10) };
+  }
+  function atualizar() {
+    var a = agora(), util = ['Mon','Tue','Wed','Thu','Fri'].indexOf(a.dia) > -1, m = a.min;
+    var aberto = util && ((m >= 510 && m < 720) || (m >= 810 && m < 1020));
+    var texto;
+    if (aberto) texto = 'Atendendo agora';
+    else if (util && m >= 720 && m < 810) texto = 'Pausa para almoço, voltamos às 13h30';
+    else if (util && m < 510) texto = 'Abrimos hoje às 8h30';
+    else texto = 'Fora do horário, respondemos no próximo dia útil';
+    els.forEach(function (el) {
+      el.textContent = texto;
+      el.className = 'status-atend ' + (aberto ? 'aberto' : 'fechado');
+      el.hidden = false;
+    });
+  }
+  atualizar();
+  setInterval(atualizar, 60000);
 })();
 </script>
 </body>
