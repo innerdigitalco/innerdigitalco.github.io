@@ -10,7 +10,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&topo.classList.contains('abe
 matchMedia('(min-width:1024px)').addEventListener('change',()=>menu(false));
 const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ver.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(e=>ver.observe(e));
-/* Cliques no WhatsApp ficam disponíveis para o Google Tag Manager */
+/* Cliques enviados ao Google Tag Manager */
 window.dataLayer=window.dataLayer||[];
-$$('[data-cta="whatsapp"]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:'generate_lead',cta:a.dataset.cta,posicao:a.dataset.posicao,pagina:location.pathname})));
+$$('[data-cta="whatsapp"]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:'generate_lead',canal:a.dataset.cta,posicao:a.dataset.posicao})));
 }
