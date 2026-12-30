@@ -12,5 +12,5 @@ const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 $$('.rv').forEach(e=>ver.observe(e));
 /* Cliques enviados ao Google Tag Manager */
 window.dataLayer=window.dataLayer||[];
-$$('[data-cta="whatsapp"]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:'generate_lead',canal:a.dataset.cta,posicao:a.dataset.posicao})));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(!a)return;const c=a.dataset.cta;dataLayer.push({event:c==='whatsapp'||c==='email'?'generate_lead':c==='apresentacao'?'ver_apresentacao':'clique_'+c,canal:c,posicao:a.dataset.posicao})});
 }

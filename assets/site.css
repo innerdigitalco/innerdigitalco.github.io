@@ -203,3 +203,12 @@ h1{font-size:var(--h1);line-height:1}h2{font-size:var(--h2);line-height:1.02}h3{
 @media(max-width:767px){.capa-int{min-height:0}.capa-int .fala .txt{font-size:1.0625rem}.capa-int h1{font-size:clamp(2rem,9.2vw,3rem)}
 .porta{min-height:92vw}.porta::before{inset:32px 10% -40px;border-width:22px;border-radius:110px 110px 0 0}.porta>div{width:62%}.porta b{font-size:clamp(2.2rem,11vw,3.4rem)}.porta ol{font-size:1.3rem}}
 @media(max-width:400px){.caso dl{grid-template-columns:1fr}}
+
+/* Logos paradas e canais de contato */
+.logos-fixas{list-style:none;padding:0 var(--pad);margin-top:clamp(36px,4.6vw,76px);display:flex;flex-wrap:wrap;justify-content:center}
+.logos-fixas li{width:16.66%;height:clamp(96px,8.4vw,132px);display:flex;align-items:center;justify-content:center;padding:0 10px}
+.logos-fixas img{display:block;width:calc(var(--w)*clamp(.6px,.3px + .042vw,1px));max-width:100%;height:auto}
+.sub-marcas{align-self:end;font-size:1.1875rem}@media(max-width:767px){.sub-marcas{margin-top:18px}}
+.canal{font:800 clamp(1.25rem,2vw,1.9rem)/1.2 var(--titulo);overflow-wrap:anywhere;color:var(--ink)}
+.canal+.txt,.txt+.canal{margin-top:10px}
+@media(max-width:1023px){.logos-fixas li{width:25%}}@media(max-width:600px){.logos-fixas li{width:33.33%;height:92px}.logos-fixas img{width:calc(var(--w)*.56px)}}
