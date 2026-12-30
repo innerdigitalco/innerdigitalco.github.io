@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://innerdigital.com.br/sitemap.xml
